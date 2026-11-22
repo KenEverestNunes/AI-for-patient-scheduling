@@ -3,6 +3,8 @@ dotenv.config();
 
 const express = require('express');
 const cors = require('cors');
+const path = require('path');
+const fs = require('fs');
 const chatRoutes = require('./routes/chat');
 const intakeRoutes = require('./routes/intake');
 const appointmentRoutes = require('./routes/appointments');
@@ -49,6 +51,18 @@ app.use('/api/voice', voiceRoutes);
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
 });
+
+// Serve frontend build in production container if present
+const clientDistPath = path.join(__dirname, '../client/dist');
+if (fs.existsSync(clientDistPath)) {
+  app.use(express.static(clientDistPath));
+  app.use((req, res, next) => {
+    if (req.method === 'GET' && !req.path.startsWith('/api')) {
+      return res.sendFile(path.join(clientDistPath, 'index.html'));
+    }
+    next();
+  });
+}
 
 app.listen(PORT, () => {
   console.log(`🏥 CareSync Health API running on port ${PORT}`);

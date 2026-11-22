@@ -35,7 +35,10 @@ function App() {
           <LandingPage onGetStarted={handleGetStarted} />
         )}
         {currentPage === 'intake' && (
-          <IntakeForm onComplete={handleIntakeComplete} />
+          <IntakeForm 
+            onComplete={handleIntakeComplete}
+            onBack={() => setCurrentPage('landing')}
+          />
         )}
         {currentPage === 'chat' && (
           <ChatInterface

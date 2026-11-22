@@ -149,32 +149,33 @@ export default function ChatInterface({ patientData, sessionId, sessionToken }) 
 
   return (
     <div className="min-h-screen flex flex-col page-enter bg-slate-900/40">
-      <header className="sticky top-0 z-20 backdrop-blur-2xl bg-slate-900/80 border-b border-white/10 py-3 shadow-lg">
-        <div className="w-full px-6 md:px-10 flex items-center justify-between">
-          <div className="flex items-center gap-5">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-500 to-cyan-400 flex items-center justify-center shadow-md shadow-sky-500/20">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+      <header className="sticky top-0 z-20 backdrop-blur-2xl bg-slate-900/80 border-b border-white/10 py-2.5 sm:py-3 shadow-lg">
+        <div className="w-full px-4 sm:px-6 md:px-10 flex items-center justify-between">
+          <div className="flex items-center gap-3 sm:gap-5">
+            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-gradient-to-br from-sky-500 to-cyan-400 flex items-center justify-center shadow-md shadow-sky-500/20 shrink-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
               </svg>
             </div>
             <div>
-              <h1 className="text-base font-bold text-white tracking-wide">Aria • AI Assistant</h1>
+              <h1 className="text-sm sm:text-base font-bold text-white tracking-wide">Aria • AI Assistant</h1>
               <div className="flex items-center gap-2 mt-0.5">
                 <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
-                <span className="text-sm font-medium text-slate-400">Online</span>
+                <span className="text-xs sm:text-sm font-medium text-slate-400">Online</span>
               </div>
             </div>
           </div>
 
           <button
             onClick={() => setShowCallModal(true)}
-            className="btn-call flex items-center gap-2.5 text-base py-2.5 px-6 shadow-lg shadow-emerald-500/20 cursor-pointer"
+            className="btn-call flex items-center gap-2 text-sm sm:text-base py-2 px-3.5 sm:py-2.5 sm:px-6 shadow-lg shadow-emerald-500/20 cursor-pointer shrink-0"
             id="voice-call-btn"
           >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
             </svg>
-            Call Me Instead
+            <span className="hidden sm:inline">Call Me Instead</span>
+            <span className="sm:hidden">Call</span>
           </button>
         </div>
       </header>

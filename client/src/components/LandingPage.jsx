@@ -4,23 +4,29 @@ export default function LandingPage({ onGetStarted }) {
   const [isHovered, setIsHovered] = useState(false)
 
   return (
-    <div className="min-h-screen flex flex-col relative overflow-y-auto page-enter text-white">
-      {/* Top Left Logo */}
-      <div className="absolute top-6 left-6 md:top-8 md:left-10 z-50 flex items-center gap-3">
-        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-cyan-400 flex items-center justify-center shadow-[0_0_20px_rgba(14,165,233,0.3)]">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
-          </svg>
+    <div className="min-h-screen flex flex-col relative overflow-x-hidden page-enter text-white">
+      {/* Top Navigation Bar */}
+      <nav className="w-full px-5 sm:px-8 md:px-12 py-5 sm:py-6 flex items-center justify-between relative z-30 shrink-0">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-cyan-400 flex items-center justify-center shadow-[0_0_20px_rgba(14,165,233,0.3)] shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+            </svg>
+          </div>
+          <span className="font-bold text-lg tracking-wide text-white">CareSync Health</span>
         </div>
-        <span className="font-bold text-lg tracking-wide hidden sm:block">CareSync Health</span>
-      </div>
+        <div className="flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-400 bg-white/5 border border-white/10 px-3 py-1.5 rounded-full backdrop-blur-md">
+          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+          <span>Clinic Open</span>
+        </div>
+      </nav>
 
       {/* Background Ambience */}
       <div className="fixed inset-0 bg-[radial-gradient(circle_at_top_right,rgba(14,165,233,0.05),transparent_50%)] pointer-events-none" />
       <div className="fixed inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(139,92,246,0.05),transparent_50%)] pointer-events-none" />
 
       {/* Main Centered Content */}
-      <div className="flex-1 flex flex-col items-center justify-center px-4 sm:px-6 py-12 md:py-20 w-full relative z-10 ">
+      <main className="flex-1 flex flex-col items-center justify-center px-4 sm:px-6 py-6 sm:py-10 md:py-14 w-full relative z-10">
         
         {/* Massive Hero Glass Card */}
         <div className="glass-card border border-white/10 backdrop-blur-3xl rounded-[2.5rem] w-full max-w-4xl p-6 sm:p-12 md:p-16 lg:p-20 shadow-[0_30px_80px_rgba(0,0,0,0.5)] flex flex-col items-center text-center">
@@ -67,7 +73,7 @@ export default function LandingPage({ onGetStarted }) {
           </p>
           
         </div>
-      </div>
+      </main>
 
       <footer className="w-full text-center py-6 mt-auto relative z-10">
         <p className="text-xs text-slate-500 font-medium tracking-wider">

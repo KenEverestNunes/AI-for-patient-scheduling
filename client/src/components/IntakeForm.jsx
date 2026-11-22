@@ -2,7 +2,7 @@ import { useState } from 'react'
 
 const API_URL = import.meta.env.VITE_API_URL || '/api'
 
-export default function IntakeForm({ onComplete }) {
+export default function IntakeForm({ onComplete, onBack }) {
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',
@@ -68,18 +68,37 @@ export default function IntakeForm({ onComplete }) {
   }
 
   return (
-    <div className="min-h-screen w-full flex flex-col overflow-y-auto page-enter relative">
-      {/* Top Left Logo */}
-      <div className="absolute top-6 left-6 md:top-8 md:left-10 z-50 flex items-center gap-3">
-        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-cyan-400 flex items-center justify-center shadow-[0_0_20px_rgba(14,165,233,0.3)]">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
-          </svg>
-        </div>
-        <span className="font-bold text-lg text-white tracking-wide hidden sm:block">CareSync Health</span>
-      </div>
+    <div className="min-h-screen w-full flex flex-col overflow-x-hidden page-enter relative">
+      {/* Top Navigation Bar */}
+      <nav className="w-full px-5 sm:px-8 md:px-12 py-5 sm:py-6 flex items-center justify-between relative z-30 shrink-0">
+        <button
+          type="button"
+          onClick={onBack}
+          className="flex items-center gap-3 hover:opacity-85 transition cursor-pointer text-left bg-transparent border-0 p-0"
+        >
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-cyan-400 flex items-center justify-center shadow-[0_0_20px_rgba(14,165,233,0.3)] shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+            </svg>
+          </div>
+          <span className="font-bold text-lg text-white tracking-wide">CareSync Health</span>
+        </button>
 
-      <div className="flex-1 flex flex-col justify-center items-center px-4 py-8 md:py-20 w-full">
+        {onBack && (
+          <button
+            type="button"
+            onClick={onBack}
+            className="text-xs sm:text-sm font-medium text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 px-3.5 py-1.5 rounded-xl transition cursor-pointer flex items-center gap-1.5"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="m15 18-6-6 6-6"/>
+            </svg>
+            <span>Back</span>
+          </button>
+        )}
+      </nav>
+
+      <main className="flex-1 flex flex-col justify-center items-center px-4 py-6 sm:py-10 md:py-14 w-full relative z-10">
         <div className="glass-card w-full max-w-xl p-6 sm:p-10 md:p-12 shadow-[0_8px_40px_rgba(0,0,0,0.4)]">
         {/* Header */}
         <div className="text-center mb-8 sm:mb-10">
@@ -211,7 +230,7 @@ export default function IntakeForm({ onComplete }) {
           Your information is securely encrypted with privacy-first data protection
         </p>
       </div>
-      </div>
+      </main>
     </div>
   )
 }

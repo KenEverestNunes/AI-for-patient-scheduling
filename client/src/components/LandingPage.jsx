@@ -6,7 +6,7 @@ export default function LandingPage({ onGetStarted }) {
   return (
     <div className="min-h-screen flex flex-col relative overflow-x-hidden page-enter text-white">
       {/* Top Navigation Bar */}
-      <nav className="w-full px-5 sm:px-8 md:px-12 py-5 sm:py-6 flex items-center justify-between relative z-30 shrink-0">
+      <nav className="w-full px-5 sm:px-8 md:px-12 py-5 sm:py-6 flex items-center relative z-30 shrink-0">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-cyan-400 flex items-center justify-center shadow-[0_0_20px_rgba(14,165,233,0.3)] shrink-0">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -14,10 +14,6 @@ export default function LandingPage({ onGetStarted }) {
             </svg>
           </div>
           <span className="font-bold text-lg tracking-wide text-white">CareSync Health</span>
-        </div>
-        <div className="flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-400 bg-white/5 border border-white/10 px-3 py-1.5 rounded-full backdrop-blur-md">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-          <span>Clinic Open</span>
         </div>
       </nav>
 

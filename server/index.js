@@ -11,6 +11,7 @@ const appointmentRoutes = require('./routes/appointments');
 const voiceRoutes = require('./routes/voice');
 
 const app = express();
+app.set('trust proxy', 1);
 const PORT = process.env.PORT || 3001;
 const { generalLimiter } = require('./middleware/rateLimit');
 
